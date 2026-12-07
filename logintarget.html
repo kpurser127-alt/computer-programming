@@ -1,0 +1,58 @@
+<?php
+$stored_hashed_password = password_hash("examplePassword", PASSWORD_DEFAULT); // Simulated stored password
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $username = htmlspecialchars($_POST['fname']);
+    $password = $_POST['lname']; // No need for htmlspecialchars on passwords
+
+    if (!empty($username) && !empty($password)) {
+        // Simulated login check (in real applications, fetch hashed password from a database)
+        if (password_verify($password, $stored_hashed_password)) {
+            $message = "<h2>Login Successful</h2>
+                        <p>Welcome, $username!</p>";
+        } else {
+            $message = "<h2>Login Failed</h2><p>Invalid username or password.</p>";
+        }
+    } else {
+        $message = "<h2>Login Failed</h2><p>Both fields are required.</p>";
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+    <script>
+        function validateForm() {
+            let username = document.getElementById("fname").value;
+            let password = document.getElementById("lname").value;
+
+            if (username === "" || password === "") {
+                alert("Both fields are required!");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <h2>Log In</h2>
+
+    <form action="" method="POST" onsubmit="return validateForm();">
+        <label for="fname">Username:</label><br>
+        <input type="text" id="fname" name="fname"><br><br>
+
+        <label for="lname">Password:</label><br>
+        <input type="password" id="lname" name="lname"><br><br>
+
+        <input type="submit" value="Submit">
+    </form>
+
+    <?php
+    if (isset($message)) {
+        echo $message;
+    }
+    ?>
+</body>
+</html>

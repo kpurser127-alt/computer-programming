@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout Confirmation</title>
+</head>
+<body>
+    <h1>Checkout Confirmation</h1>
+   
+    <h2>Your Details</h2>
+    <p><strong>Name:</strong> <span id="name"></span></p>
+    <p><strong>Email:</strong> <span id="email"></span></p>
+    <p><strong>Address:</strong> <span id="address"></span></p>
+
+    <h2>Payment Details</h2>
+    <p><strong>Name on Card:</strong> <span id="cardname"></span></p>
+    <p><strong>Card Number:</strong> <span id="cardnum"></span></p>
+    <p><strong>Expiration:</strong> <span id="exp"></span></p>
+    <p><strong>Security Code:</strong> <span id="sc"></span></p>
+    <p><strong>Billing Address:</strong> <span id="badd"></span></p>
+
+    <script>
+        // Function to get query parameters from URL
+        function getQueryParams() {
+            const params = new URLSearchParams(window.location.search);
+            document.getElementById("name").textContent = params.get("name");
+            document.getElementById("email").textContent = params.get("email");
+            document.getElementById("address").textContent = params.get("address");
+            document.getElementById("cardname").textContent = params.get("name"); // Same as "name" on card
+            document.getElementById("cardnum").textContent = params.get("cardnum");
+            document.getElementById("exp").textContent = params.get("exp");
+            document.getElementById("sc").textContent = params.get("sc");
+            document.getElementById("badd").textContent = params.get("badd");
+        }
+
+        window.onload = getQueryParams;
+    </script>
+</body>
+</html>
